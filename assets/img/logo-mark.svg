@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#0064FF" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Runner skeleton with motion-capture joint markers, traced from the original ReHuBi mark -->
+  <circle cx="66.4" cy="8.5" r="6.5" fill="#0064FF" stroke="none"/>
+  <g stroke-width="6.5">
+    <path d="M64.7 18 L62.4 53.6"/>
+    <path d="M64.7 18 L44.9 28.1 L57.4 38.3"/>
+    <path d="M64.7 18 L75.3 36.8 L88.5 28.1"/>
+    <path d="M62.4 53.6 L95 65.2 L73 84.7"/>
+    <path d="M62.4 53.6 L41 75.4 L10.3 95"/>
+  </g>
+  <g fill="#fff" stroke-width="2.6">
+    <circle cx="64.7" cy="18" r="3.4"/><circle cx="44.9" cy="28.1" r="3.4"/><circle cx="57.4" cy="38.3" r="3.4"/>
+    <circle cx="75.3" cy="36.8" r="3.4"/><circle cx="88.5" cy="28.1" r="3.4"/><circle cx="62.4" cy="53.6" r="3.4"/>
+    <circle cx="95" cy="65.2" r="3.4"/><circle cx="73" cy="84.7" r="3.4"/><circle cx="41" cy="75.4" r="3.4"/><circle cx="10.3" cy="95" r="3.4"/>
+  </g>
+</svg>

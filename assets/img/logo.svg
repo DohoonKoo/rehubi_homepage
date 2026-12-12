@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110">
+  <!-- Full ReHuBi logo (mark + wordmark). Text uses Pretendard if installed, else system sans-serif. -->
+  <g transform="translate(4 6) scale(0.98)" fill="none" stroke="#0064FF" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="66.4" cy="8.5" r="6.5" fill="#0064FF" stroke="none"/>
+    <g stroke-width="6.5">
+      <path d="M64.7 18 L62.4 53.6"/><path d="M64.7 18 L44.9 28.1 L57.4 38.3"/><path d="M64.7 18 L75.3 36.8 L88.5 28.1"/>
+      <path d="M62.4 53.6 L95 65.2 L73 84.7"/><path d="M62.4 53.6 L41 75.4 L10.3 95"/>
+    </g>
+    <g fill="#fff" stroke-width="2.6">
+      <circle cx="64.7" cy="18" r="3.4"/><circle cx="44.9" cy="28.1" r="3.4"/><circle cx="57.4" cy="38.3" r="3.4"/>
+      <circle cx="75.3" cy="36.8" r="3.4"/><circle cx="88.5" cy="28.1" r="3.4"/><circle cx="62.4" cy="53.6" r="3.4"/>
+      <circle cx="95" cy="65.2" r="3.4"/><circle cx="73" cy="84.7" r="3.4"/><circle cx="41" cy="75.4" r="3.4"/><circle cx="10.3" cy="95" r="3.4"/>
+    </g>
+  </g>
+  <g font-family="Pretendard, 'Apple SD Gothic Neo', 'Segoe UI', Arial, sans-serif">
+    <text x="122" y="62" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#191F28">Re<tspan fill="#0064FF">Hu</tspan>Bi</text>
+    <text x="124" y="92" font-size="17" font-weight="500" letter-spacing="0.4" fill="#4E5968">Rehabilitation &amp; Human Biomechanics</text>
+  </g>
+</svg>

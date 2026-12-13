@@ -74,7 +74,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .site-header.is-over-hero .brand small { color: rgba(255, 255, 255, .7); }
 .site-header.is-over-hero .nav a { color: rgba(255, 255, 255, .85); }
 .site-header.is-over-hero .nav a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
-.site-header.is-over-hero 
+
 /* Heroes */
 .hero { position: relative; min-height: 92vh; display: flex; align-items: center; color: #fff; overflow: hidden;
   background: radial-gradient(1200px 600px at 85% 20%, rgba(0, 100, 255, .55), transparent 60%), linear-gradient(135deg, var(--g900) 0%, var(--navy) 55%, #0047b8 100%); }

@@ -1,3 +1,2 @@
 User-agent: *
-Disallow: /portal.html
 Sitemap: https://rehubi.kr/sitemap.xml

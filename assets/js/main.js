@@ -49,7 +49,7 @@
       <header class="site-header is-over-hero"><div class="container">
         <a class="brand" href="index.html" aria-label="ReHuBi 홈">${BRAND}</a>
         <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">${I.menu}</button>
-        <nav class="nav" id="nav" aria-label="주 메뉴">${links}<a class="nav-portal${page === "portal" ? " is-active" : ""}" href="portal.html">Lab Portal</a></nav>
+        <nav class="nav" id="nav" aria-label="주 메뉴">${links}</nav>
       </div></header>`);
     const header = document.querySelector(".site-header");
     const nav = document.getElementById("nav");
@@ -86,7 +86,7 @@
           <p style="margin-top:8px"><a href="mailto:${esc(L.email)}">${esc(L.email)}</a> · ${esc(L.phone)}</p></div>
         <div><h4>Explore</h4><ul>${NAV.slice(0, 5).map(([p, l]) => `<li><a href="${p}.html">${l}</a></li>`).join("")}</ul></div>
         <div><h4>Connect</h4><ul>
-          <li><a href="join.html">Join Us</a></li><li><a href="portal.html">Lab Portal</a></li><li><a href="industry.html">BODYNODE · MOTIVIA</a></li>
+          <li><a href="join.html">Join Us</a></li><li><a href="industry.html">BODYNODE · MOTIVIA</a></li>
           <li><a href="about.html#contact">Contact</a></li></ul></div>
       </div>
       <div class="bottom"><span>© ${new Date().getFullYear()} ReHuBi Lab, Jeonju University. All rights reserved.</span><span>${esc(L.deptEn)}</span></div>
@@ -388,17 +388,6 @@
           .map(([n, t, d]) => `<div class="card card--grey"><b>${n}</b><h3 style="font-size:17px;margin:4px 0 6px">${t}</h3><p style="font-size:15px">${d}</p></div>`).join("")}</div>
         <p style="margin-top:24px">과제에 참여하는 연구원에게는 과제 여건에 따라 인건비를 지원합니다. 모집 여부와 세부 조건은 시기마다 다르므로 먼저 이메일로 문의해 주세요.</p>
         <div class="btns" style="margin-top:32px"><a class="btn btn--primary" href="mailto:${esc(L.email)}?subject=${subject}">${I.mail} 지원 문의하기</a><a class="btn btn--weak" href="research.html">연구 분야 보기</a></div>
-      </div></section>`;
-    },
-
-    portal() {
-      main.innerHTML = pageHero("Lab Portal", "학생용 포털", "연구실 구성원을 위한 일정, 자료, 양식 바로가기입니다. 각 문서의 접근 권한은 Google 계정으로 관리됩니다.") + `
-      <section class="section"><div class="container">
-        <div class="grid grid-3">${S.portal.map((p) => `
-          <a class="card card--grey portal-card reveal${p.todo ? "" : " is-hover"}" ${p.todo ? 'aria-disabled="true"' : link(p.href)}><span class="ico">${I[p.icon] || I.doc}</span>
-            <div><h3 style="font-size:18px">${esc(p.title)} ${p.todo ? '<span class="badge badge--grey">준비 중</span>' : ""}</h3><p style="font-size:15px;margin-top:4px">${esc(p.desc)}</p></div></a>`).join("")}</div>
-        <div class="card reveal" style="margin-top:48px;border:1px solid var(--g200)"><h3>새로 합류한 구성원 체크리스트</h3>
-          <ul class="prose" style="margin-top:12px">${["연구실 규정·안전 수칙 읽기", "연구윤리 교육 이수", "공유 드라이브와 캘린더 접근 권한 요청", "주간 연구 진행 현황 시트에 본인 행 추가", "동작분석·근전도 장비 사용 교육 일정 잡기"].map((t) => `<li>${t}</li>`).join("")}</ul></div>
       </div></section>`;
     },
   };

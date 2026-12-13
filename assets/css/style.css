@@ -64,8 +64,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .nav a { white-space: nowrap; padding: 8px 12px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--g700); transition: background .2s, color .2s; }
 .nav a:hover { background: var(--g100); color: var(--g900); }
 .nav a.is-active { color: var(--brand); }
-.nav a.nav-portal { margin-left: 8px; background: var(--blue-weak); color: var(--blue); }
-.nav a.nav-portal:hover { background: #d6e8ff; }
 .menu-btn { display: none; width: 44px; height: 44px; border-radius: 10px; color: var(--g900); }
 .menu-btn svg { width: 24px; height: 24px; margin: auto; }
 /* transparent header over the dark home hero */
@@ -76,8 +74,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .site-header.is-over-hero .brand small { color: rgba(255, 255, 255, .7); }
 .site-header.is-over-hero .nav a { color: rgba(255, 255, 255, .85); }
 .site-header.is-over-hero .nav a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
-.site-header.is-over-hero .nav a.nav-portal { background: rgba(255, 255, 255, .16); color: #fff; }
-
+.site-header.is-over-hero 
 /* Heroes */
 .hero { position: relative; min-height: 92vh; display: flex; align-items: center; color: #fff; overflow: hidden;
   background: radial-gradient(1200px 600px at 85% 20%, rgba(0, 100, 255, .55), transparent 60%), linear-gradient(135deg, var(--g900) 0%, var(--navy) 55%, #0047b8 100%); }
@@ -211,9 +208,6 @@ a.list-item:hover { background: var(--g50); }
 .steps b { display: block; color: var(--brand); font-size: 14px; }
 
 /* Portal */
-.portal-card { display: flex; gap: 16px; align-items: flex-start; }
-.portal-card .ico { width: 48px; height: 48px; border-radius: 14px; background: var(--blue-weak); color: var(--blue); display: grid; place-items: center; flex: none; }
-.portal-card .ico svg { width: 24px; height: 24px; }
 
 /* Footer */
 .site-footer { background: var(--g900); color: rgba(255, 255, 255, .65); padding: 72px 0 40px; font-size: 15px; }
@@ -242,8 +236,7 @@ a.list-item:hover { background: var(--g50); }
   .nav { max-height: calc(100vh - var(--header)); max-height: calc(100dvh - var(--header)); overflow-y: auto; overscroll-behavior: contain; position: fixed; top: var(--header); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 8px 16px 20px; border-bottom: 1px solid var(--g200); box-shadow: var(--shadow); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: .2s; }
   .nav.is-open { transform: none; opacity: 1; visibility: visible; }
   .nav a, .site-header.is-over-hero .nav a { color: var(--g700); padding: 14px 12px; font-size: 16px; }
-  .nav a.nav-portal, .site-header.is-over-hero .nav a.nav-portal { margin: 8px 0 0; background: var(--blue-weak); color: var(--blue); text-align: center; }
-}
+  }
 @media (max-width: 960px) {
   .grid-3, .flow { grid-template-columns: 1fr 1fr; }
   .split, .pi-card { grid-template-columns: 1fr; gap: 32px; }

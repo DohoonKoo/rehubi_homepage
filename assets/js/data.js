@@ -247,4 +247,5 @@ window.SITE = {
     links: [
       { label: "MOTIVIA 네이버 스토어", href: "https://smartstore.naver.com/motivia" }
     ]
-  };
+  }
+};

@@ -63,7 +63,16 @@
       sync();
     };
     btn.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
-    document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    matchMedia("(max-width: 1100px)").addEventListener("change", () => setOpen(false));
+    document.addEventListener("focusin", (e) => {
+      if (nav.classList.contains("is-open") && !header.contains(e.target)) setOpen(false);
+    });
     window.addEventListener("scroll", () => { header.classList.toggle("is-scrolled", window.scrollY > 40); sync(); }, { passive: true });
     sync();
   }
@@ -251,7 +260,8 @@
     publications() {
       const P = S.pubs;
       const TABS = [["intl", "국제학술지", P.intl], ["domestic", "국내학술지", P.domestic], ["conf", "학술대회", P.conf], ["patents", "특허", P.patents]];
-      let cur = TABS.some((t) => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : "intl";
+      const readTab = () => TABS.find(([key]) => key === location.hash.slice(1))?.[0] || "intl";
+      let cur = readTab();
       let year = "all";
       main.innerHTML = pageHero("Publications", "논문 · 특허", "학술지 논문, 학술대회 발표, 특허 목록입니다. 굵은 이름이 구도훈 교수입니다.") + `
       <section class="section"><div class="container">
@@ -275,8 +285,25 @@
           ? [...new Set(shown.map((p) => p.year))].map((y) => `<div class="year-group"><h3>${y}</h3>${shown.filter((p) => p.year === y).map(item).join("")}</div>`).join("")
           : `<p class="empty">해당 연도 자료가 없습니다.</p>`;
       };
-      document.getElementById("years").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { year = b.dataset.y; draw(); } });
-      tabs(main.querySelector(".tabs"), (btn) => { cur = btn.dataset.k; year = "all"; history.replaceState(null, "", "#" + cur); draw(); });
+      document.getElementById("years").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { year = b.dataset.y; draw(); document.querySelector("#years .is-active").focus({ preventScroll: true }); } });
+      const group = main.querySelector(".tabs");
+      const select = (key) => {
+        cur = key;
+        year = "all";
+        draw();
+      };
+      tabs(group, (btn) => {
+        const key = btn.dataset.k;
+        if (key !== cur) history.pushState(null, "", "#" + key);
+        select(key);
+      });
+      window.addEventListener("hashchange", () => {
+        if (location.hash === "#main") return;
+        const key = readTab();
+        if (key === cur) return;
+        markTab(group, group.querySelector('[data-k="' + key + '"]'));
+        select(key);
+      });
       draw();
     },
 
@@ -368,8 +395,8 @@
       main.innerHTML = pageHero("Lab Portal", "학생용 포털", "연구실 구성원을 위한 일정, 자료, 양식 바로가기입니다. 각 문서의 접근 권한은 Google 계정으로 관리됩니다.") + `
       <section class="section"><div class="container">
         <div class="grid grid-3">${S.portal.map((p) => `
-          <a class="card card--grey portal-card is-hover reveal" ${link(p.href, p.todo)}><span class="ico">${I[p.icon] || I.doc}</span>
-            <div><h3 style="font-size:18px">${esc(p.title)}</h3><p style="font-size:15px;margin-top:4px">${esc(p.desc)}</p></div></a>`).join("")}</div>
+          <a class="card card--grey portal-card reveal${p.todo ? "" : " is-hover"}" ${p.todo ? 'aria-disabled="true"' : link(p.href)}><span class="ico">${I[p.icon] || I.doc}</span>
+            <div><h3 style="font-size:18px">${esc(p.title)} ${p.todo ? '<span class="badge badge--grey">준비 중</span>' : ""}</h3><p style="font-size:15px;margin-top:4px">${esc(p.desc)}</p></div></a>`).join("")}</div>
         <div class="card reveal" style="margin-top:48px;border:1px solid var(--g200)"><h3>새로 합류한 구성원 체크리스트</h3>
           <ul class="prose" style="margin-top:12px">${["연구실 규정·안전 수칙 읽기", "연구윤리 교육 이수", "공유 드라이브와 캘린더 접근 권한 요청", "주간 연구 진행 현황 시트에 본인 행 추가", "동작분석·근전도 장비 사용 교육 일정 잡기"].map((t) => `<li>${t}</li>`).join("")}</ul></div>
       </div></section>`;
@@ -381,10 +408,28 @@
     return n.url ? `<a class="list-item reveal" ${link(n.url, n.todo)}>${inner}<span class="arrow">${I.arrow}</span></a>` : `<div class="list-item reveal">${inner}<span></span></div>`;
   }
 
+  function markTab(root, btn) {
+    root.querySelectorAll(".tab").forEach((t) => {
+      t.classList.toggle("is-active", t === btn);
+      t.setAttribute("aria-selected", String(t === btn));
+    });
+  }
+
   function tabs(root, onSelect) {
+    root.addEventListener("keydown", (e) => {
+      const buttons = [...root.querySelectorAll(".tab")];
+      const i = buttons.indexOf(e.target);
+      if (i < 0) return;
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: buttons.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      const target = buttons[(next + buttons.length) % buttons.length];
+      target.focus();
+      target.click();
+    });
     root.addEventListener("click", (e) => {
       const btn = e.target.closest(".tab"); if (!btn) return;
-      root.querySelectorAll(".tab").forEach((t) => { t.classList.toggle("is-active", t === btn); t.setAttribute("aria-selected", String(t === btn)); });
+      markTab(root, btn);
       onSelect(btn);
     });
   }

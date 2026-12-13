@@ -239,7 +239,7 @@ a.list-item:hover { background: var(--g50); }
 }
 @media (max-width: 1100px) {
   .menu-btn { display: grid; }
-  .nav { position: fixed; top: var(--header); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 8px 16px 20px; border-bottom: 1px solid var(--g200); box-shadow: var(--shadow); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: .2s; }
+  .nav { max-height: calc(100vh - var(--header)); max-height: calc(100dvh - var(--header)); overflow-y: auto; overscroll-behavior: contain; position: fixed; top: var(--header); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 8px 16px 20px; border-bottom: 1px solid var(--g200); box-shadow: var(--shadow); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: .2s; }
   .nav.is-open { transform: none; opacity: 1; visibility: visible; }
   .nav a, .site-header.is-over-hero .nav a { color: var(--g700); padding: 14px 12px; font-size: 16px; }
   .nav a.nav-portal, .site-header.is-over-hero .nav a.nav-portal { margin: 8px 0 0; background: var(--blue-weak); color: var(--blue); text-align: center; }
@@ -278,3 +278,5 @@ a.list-item:hover { background: var(--g50); }
 .sr-skip { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--g900); color: #fff; padding: 10px 16px; border-radius: 10px; }
 .sr-skip:focus { top: 12px; }
 figure { margin: 0; }
+
+.pub-meta .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

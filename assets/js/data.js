@@ -107,7 +107,6 @@ window.SITE = {
   ],
 
   news: [
-    { date: "2026-11", tag: "소식", title: "구도훈 교수, 전주대학교 교육혁신본부장 임명", body: "" },
     // 언론 보도: 제목은 매체명과 중립적 설명으로 적었습니다(기사 원제목의 성능 수치는 광고 표현 검토 대상).
     { date: "2026-10", tag: "언론", title: "전자신문: 발 온도와 기능성 양말 연구 소개", body: "발 온도 변화와 감각 자극 양말에 관한 연구 내용이 소개되었습니다.", url: "https://www.etnews.com/20261001000185" },
     { date: "2026-08", tag: "언론", title: "데일리안 인터뷰: 스포츠과학으로 설계한 듀얼 그립 양말", body: "구도훈 대표 인터뷰로 MOTIVIA 듀얼 그립 양말의 설계 배경이 소개되었습니다.", url: "https://www.dailian.co.kr/news/view/1680392/%E2%80%9C01%EC%B4%88-%EB%8D%94-%EC%A4%84%EC%9D%B8%EB%8B%A4%E2%80%9D-%EC%8A%A4%ED%8F%AC%EC%B8%A0-%EA%B3%BC%ED%95%99-%ED%92%80-2026" },
@@ -248,17 +247,4 @@ window.SITE = {
     links: [
       { label: "MOTIVIA 네이버 스토어", href: "https://smartstore.naver.com/motivia" }
     ]
-  },
-
-  // 학생용 포털. href를 실제 Google Drive/캘린더 링크로 바꾸세요. 접근 권한은 Google 계정으로 관리됩니다.
-  portal: [
-    { icon: "calendar", title: "연구실 일정", desc: "랩 미팅, 실험, 학회, 마감 일정 (Google 캘린더)", href: "#", todo: "공유 캘린더 링크" },
-    { icon: "folder", title: "연구실 자료실", desc: "논문, 실험 프로토콜, 발표 자료 (Google Drive)", href: "#", todo: "공유 드라이브 링크" },
-    { icon: "sheet", title: "주간 연구 진행 현황", desc: "학생별 주간 목표와 진행 상황 기록 (Google Sheets)", href: "#", todo: "진행 현황 시트 링크" },
-    { icon: "device", title: "장비 예약", desc: "동작분석·근전도·지면반력 장비 사용 예약", href: "#", todo: "장비 예약 시트 링크" },
-    { icon: "doc", title: "양식 모음", desc: "연구노트, IRB 신청 서류, 출장·구매 요청서", href: "#", todo: "양식 폴더 링크" },
-    { icon: "shield", title: "연구실 규정·안전 수칙", desc: "실험실 사용 규칙, 연구 윤리, 참여자 데이터 익명화 지침", href: "#", todo: "규정 문서 링크" },
-    { icon: "pen", title: "논문 작성 가이드", desc: "원고 구성, 통계 보고, 투고 전 체크리스트", href: "#", todo: "가이드 문서 링크" },
-    { icon: "school", title: "전주대학교 학사 일정", desc: "대학원 학사 일정과 공지 (전주대학교 홈페이지)", href: "https://www.jj.ac.kr/" }
-  ]
-};
+  };

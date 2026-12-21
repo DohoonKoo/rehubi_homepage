@@ -60,15 +60,15 @@ window.SITE = {
   ],
 
   highlights: [
-    { img: "assets/img/tone/hl-stroke.jpg", title: "뇌졸중 회복 단계에 따른 체간 근육 조절의 변화",
+    { img: "assets/img/hl-stroke.jpg", title: "뇌졸중 회복 단계에 따른 체간 근육 조절의 변화",
       cite: "구도훈 (2019). 뇌졸중 환자의 신체기능 회복에 따른 체간 기능 및 근육 모드 변화. 서울대학교 박사학위논문." },
-    { img: "assets/img/tone/hl-volley.jpg", title: "배구 스파이크의 경기력과 손상 예방을 위한 생체역학 분석",
+    { img: "assets/img/hl-volley.jpg", title: "배구 스파이크의 경기력과 손상 예방을 위한 생체역학 분석",
       cite: "Kim, S., Koo, D., & Moon, J. (2025). Scientific Reports. CC BY 4.0", doi: "10.1038/s41598-025-31538-5" },
-    { img: "assets/img/tone/hl-acl.jpg", title: "질주 속도에 따른 사이드스텝 커팅 시 전방십자인대(ACL) 부하",
+    { img: "assets/img/hl-acl.jpg", title: "질주 속도에 따른 사이드스텝 커팅 시 전방십자인대(ACL) 부하",
       cite: "Moon, J., Koo, D., Kim, S., & Panday, S. B. (2023). Frontiers in Bioengineering and Biotechnology. CC BY 4.0", doi: "10.3389/fbioe.2023.1033590" },
-    { img: "assets/img/tone/hl-sledge.jpg", title: "장애인 아이스슬레지하키 선수를 위한 맞춤형 버킷 개발",
+    { img: "assets/img/hl-sledge.jpg", title: "장애인 아이스슬레지하키 선수를 위한 맞춤형 버킷 개발",
       cite: "구도훈, 권효순, 장경배, 은선덕 (2026). 체육과학연구, 37(1).", doi: "10.24985/kjss.2026.37.1.84" },
-    { img: "assets/img/tone/hl-down.jpg", title: "다운증후군 아동의 드롭 랜딩 시 근력과 관절 강성",
+    { img: "assets/img/hl-down.jpg", title: "다운증후군 아동의 드롭 랜딩 시 근력과 관절 강성",
       cite: "Koo, D., Pathak, P., Moon, J., & Panday, S. B. (2022). Technology and Health Care, 30(S1).", doi: "10.3233/THC-THC228035" }
   ],
 

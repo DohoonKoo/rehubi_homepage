@@ -45,16 +45,16 @@ window.SITE = {
   },
 
   research: [
-    { id: "device", no: "01", title: "재활기기 개발 연구", en: "Rehabilitation Device Development", img: "assets/img/tone/area-1.jpg",
+    { id: "device", no: "01", title: "재활기기 개발 연구", en: "Rehabilitation Device Development", img: "assets/img/area-1.jpg",
       summary: "뇌졸중·척수손상 등 신경계 장애인의 보행과 체간 기능 회복을 돕는 재활로봇과 운동기기를 개발하고, 사용성 평가와 임상연구로 효과를 검증합니다. 사람과 기기가 서로 반응하며 움직임을 학습하는 상호작용 원리(Human-Robot Synergy)를 설계에 반영합니다.",
       keywords: ["보행재활로봇", "체간재활로봇", "발목훈련기", "사용성 평가"] },
-    { id: "muscle", no: "02", title: "근육 조절 메커니즘 규명", en: "Neuromuscular Control Mechanisms", img: "assets/img/tone/area-2.jpg",
+    { id: "muscle", no: "02", title: "근육 조절 메커니즘 규명", en: "Neuromuscular Control Mechanisms", img: "assets/img/area-2.jpg",
       summary: "근전도(EMG), 지면반력, 3차원 동작분석을 결합해 자세와 움직임을 만드는 근육 협응 구조인 근육 모드(muscle mode)와 시너지(synergy)를 분석합니다. 뇌졸중 환자의 기능 회복 단계에 따라 체간 근육의 조절 방식이 어떻게 바뀌는지 규명합니다.",
       keywords: ["근전도(EMG)", "근육 모드", "주성분분석(PCA)", "체간 제어"] },
-    { id: "control", no: "03", title: "장애인의 제어적 특성 규명", en: "Motor Control in People with Disabilities", img: "assets/img/tone/area-3.jpg",
+    { id: "control", no: "03", title: "장애인의 제어적 특성 규명", en: "Motor Control in People with Disabilities", img: "assets/img/area-3.jpg",
       summary: "힘 섭동(force perturbation)과 보행 속도 변화 같은 과제로 장애인의 중추신경계(CNS)가 움직임을 조절하는 방식과 한계를 규명합니다. 그 결과를 개인 맞춤형 재활운동과 재활체육 프로그램 설계의 근거로 활용합니다.",
       keywords: ["운동제어", "운동학습", "힘 섭동", "보행 협응", "재활체육"] },
-    { id: "ai", no: "04", title: "신체기능 평가 AI 시스템 개발", en: "AI-based Physical Function Assessment", img: "assets/img/tone/area-4.jpg",
+    { id: "ai", no: "04", title: "신체기능 평가 AI 시스템 개발", en: "AI-based Physical Function Assessment", img: "assets/img/area-4.jpg",
       summary: "LiDAR 센서와 카메라로 움직임을 측정하고 AI로 분석해, 노인과 장애인의 신체기능을 실험실 밖에서도 정량적으로 평가하는 시스템을 개발합니다.",
       keywords: ["LiDAR", "마커리스 동작분석", "움직임 진단 AI", "디지털 헬스"] }
   ],
@@ -135,7 +135,7 @@ window.SITE = {
   pubs: {
     // role: 'first'(제1저자) | 'corr'(교신저자). 확인된 것만 표시합니다.
     intl: [
-      { year: 2026, authors: "He, Z., Li, X., Kim, G., Xing, K., Um, J., Lee, J. S., Koo, D., & Panday, S. B.", title: "Comparative effects of racket sports on physical and cognitive function in older adults: a systematic review and network meta-analysis", venue: "European Review of Aging and Physical Activity", doi: "10.1186/s11556-026-00440-y" },
+      { year: 2026, authors: "He, Z., Li, X., Kim, G., Xing, K., Um, J., Lee, J. S., Koo, D., & Panday, S. B.", title: "Comparative effects of racket sports on physical and cognitive function in older adults: a systematic review and network meta-analysis", venue: "European Review of Aging and Physical Activity", doi: "10.1186/s11556-026-00440-y", role: "corr" },
       { year: 2025, authors: "Xing, K., Duan, R., Fang, Z., Sun, X., Koo, D., & Panday, S. B.", title: "Does frequency of the mechanical vibration matter? Evaluating the impact of whole-body vibration training on older adults' strength, balance, and gait performance: a systematic review and network meta-analysis", venue: "Archives of Physical Medicine and Rehabilitation", doi: "10.1016/j.apmr.2025.07.015" },
       { year: 2025, authors: "Kim, S., Koo, D., & Moon, J.", title: "Biomechanical improvements in performance and injury prevention in volleyball spikes: effects of a 4-week training program", venue: "Scientific Reports", doi: "10.1038/s41598-025-31538-5", role: "corr" },
       { year: 2025, authors: "Choi, C. S., Cho, I. Y., Hong, Y., & Koo, D.", title: "Stress factors among South Korean youth soccer players: an analysis of club and pro youth teams", venue: "International Journal of Disabilities Sports and Health Sciences", detail: "8(1), 99–106", doi: "10.33438/ijdshs.1558250" },

@@ -100,14 +100,17 @@
       const papers = P.intl.length + P.domestic.length;
       const current = S.projects.filter((p) => p.status === "current");
       main.innerHTML = `
-      <section class="hero"><img class="hero-visual" src="assets/img/hero-motion.jpg" alt="">
-        <div class="container">
+      <section class="hero"><div class="container hero-grid">
+        <div>
           <span class="eyebrow">${esc(L.name)}</span>
-          <h1>움직임을 이해하고,<br><em>회복을 설계합니다.</em></h1>
+          <h1>움직임을 이해하고,<br><em>회복을 설계합니다</em></h1>
           <p class="lead">${esc(L.intro)}</p>
           <div class="btns"><a class="btn btn--primary" href="research.html">연구 분야 보기 ${I.arrow}</a><a class="btn btn--ghost" href="join.html">연구실 합류하기</a></div>
           <div class="hero-meta"><span>${esc(L.dept)}</span><span>${esc(L.taglineEn)}</span></div>
-        </div></section>
+        </div>
+        <figure class="hero-fig"><img src="assets/img/hero-motion.jpg" alt="배구 스파이크 동작의 3차원 동작분석 골격 모델">
+          <figcaption>배구 스파이크 동작의 3차원 동작분석 · Scientific Reports (2025)</figcaption></figure>
+      </div></section>
 
       <section class="section"><div class="container">
         ${secHead("Research", "연구 분야", "생체역학과 운동제어를 바탕으로 재활기기, 근육 조절, 장애인의 운동제어, AI 기반 기능 평가를 연구합니다.", ["research.html", "자세히 보기"])}
@@ -249,9 +252,15 @@
         </a>
         ${S.members.map((g) => `
           <div class="group-title reveal"><h3>${esc(g.group)}</h3><span class="muted">${esc(g.en)} · ${g.people.length}명</span></div>
-          <div class="grid grid-4">${g.people.map((m) => `
-            <div class="card card--grey member reveal"><div class="avatar">${m.photo ? `<img src="${esc(m.photo)}" alt="">` : esc(m.name.slice(0, 1))}</div>
-              <div><h4>${esc(m.name)}</h4><p class="muted" style="font-size:14px">${esc(m.topic || g.group)}</p>${m.email ? `<a class="muted" style="font-size:14px" href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}</div></div>`).join("")}</div>`).join("")}
+          <div class="members">${g.people.map((m) => `
+            <article class="member reveal">
+              <div class="member-photo">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)} 사진" loading="lazy">` : `<span>${esc(m.name.slice(0, 1))}</span>`}</div>
+              <div class="member-body">
+                <h4>${esc(m.name)}${m.en ? ` <span>${esc(m.en)}</span>` : ""}</h4>
+                ${m.role ? `<p class="member-role">${esc(m.role)}</p>` : ""}
+                ${m.topic ? `<p class="member-topic">${esc(m.topic)}</p>` : ""}
+                ${m.email ? `<a class="member-mail" href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}
+              </div></article>`).join("")}</div>`).join("")}
         <div class="banner reveal" style="margin-top:96px"><div><h2>다음 구성원을 찾고 있습니다</h2><p>석사·박사과정과 학부연구생을 모집합니다.</p></div>
           <div class="btns"><a class="btn btn--primary" href="join.html">모집 안내 ${I.arrow}</a></div></div>
       </div></section>`;

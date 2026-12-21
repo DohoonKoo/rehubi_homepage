@@ -100,10 +100,20 @@ window.SITE = {
 
   // 학생 정보는 이름·과정만 공개합니다. 사진·이메일은 본인 동의 후 photo/email 필드로 추가하세요.
   members: [
-    { group: "박사과정", en: "Ph.D. Students", people: [{ name: "노상근" }] },
-    { group: "석사과정", en: "M.S. Students", people: [{ name: "오인석" }, { name: "이수희" }] },
-    { group: "학부연구생", en: "Undergraduate Researchers", people: [{ name: "오우진" }] },
-    { group: "졸업생", en: "Alumni", people: [{ name: "박병휘" }, { name: "강태원" }] }
+    // 사진·이메일·소속은 구성원 프로필(2026-12) 기준
+    { group: "박사과정", en: "Ph.D. Students", people: [
+      { name: "노상근", en: "Sangkeun Noh", photo: "assets/img/members/noh-sangkeun.jpg", topic: "스포츠 손상 예방 및 재활, 신경근 기능 및 협응, 스포츠 퍼포먼스, 선수 트레이닝", role: "전북현대모터스FC 의무트레이너", email: "nosangkeun@gmail.com" }
+    ] },
+    { group: "석사과정", en: "M.S. Students", people: [
+      { name: "오인석", photo: "assets/img/members/oh-inseok.jpg", topic: "스포츠 손상 예방, 스포츠 생체역학, 운동재활", role: "전북현대 U18 의무트레이너", email: "dhdlstjr3238@naver.com" },
+      { name: "이수희", en: "Su Hwi Lee", photo: "assets/img/members/lee-suhwi.jpg", topic: "장애인 재활, 수중운동 및 수중재활, 운동재활", role: "해양치유센터 헬스케어팀 매니저", email: "lshwi5237@naver.com" }
+    ] },
+    { group: "학부연구생", en: "Undergraduate Researchers", people: [
+      { name: "오우진", en: "Woojin Oh", photo: "assets/img/members/oh-woojin.jpg", topic: "스포츠 손상 예방 및 재활", role: "전주대학교 운동처방학과 재학", email: "owj0117@naver.com" }
+    ] },
+    { group: "졸업생", en: "Alumni", people: [
+      { name: "박병휘", photo: "assets/img/members/park-byunghwi.jpg", topic: "운동역학", role: "한국스포츠과학원 국가대표 분석연구원", email: "xz0142@naver.com" }
+    ] }
   ],
 
   news: [

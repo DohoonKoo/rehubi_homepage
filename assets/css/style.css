@@ -82,7 +82,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .hero .container { position: relative; padding-top: calc(var(--header) + 88px); padding-bottom: 72px; }
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 56px; }
 .hero-fig { margin: 0; }
-.hero-fig img { width: 100%; border-radius: var(--radius); background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+.hero-fig img { width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.hero-fig { padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1); }
 .hero-fig figcaption { margin-top: 12px; font-size: 13px; color: rgba(255, 255, 255, .55); }
 .hero .eyebrow { color: #8cbcff; }
 .hero h1 { color: #fff; font-size: clamp(36px, 5vw, 64px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.18; }
@@ -107,7 +108,7 @@ a.card:hover, .card.is-hover:hover { box-shadow: 0 0 0 1px var(--g200), var(--sh
 .card h3 { font-size: 20px; font-weight: 600; }
 
 .area-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
-.area-card .area-img { background: #fff; aspect-ratio: 16 / 9; overflow: hidden; padding: 12px; border-bottom: 1px solid var(--g100); }
+.area-card .area-img { background: #F6F9FD; aspect-ratio: 16 / 9; overflow: hidden; padding: 12px; }
 .area-card .area-img img { width: 100%; height: 100%; object-fit: contain; }
 .area-card .area-body { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .area-no { font-size: 14px; font-weight: 600; color: var(--brand); font-variant-numeric: tabular-nums; }
@@ -167,7 +168,7 @@ a.list-item:hover { background: var(--g50); }
 .kv dd { color: var(--g900); }
 .kv dd small { display: block; color: var(--g500); }
 .members { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px 24px; }
-.member-photo { aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--g100); display: grid; place-items: center; color: var(--g500); font-size: 32px; font-weight: 600; }
+.member-photo { aspect-ratio: 5 / 7; border-radius: 12px; overflow: hidden; background: var(--g100); display: grid; place-items: center; color: var(--g500); font-size: 32px; font-weight: 600; }
 .member-photo img { width: 100%; height: 100%; object-fit: cover; }
 .member-body { padding-top: 16px; }
 .member h4 { font-size: 18px; font-weight: 700; }
@@ -176,21 +177,21 @@ a.list-item:hover { background: var(--g50); }
 .member-topic { font-size: 14px; color: var(--g500); margin-top: 8px; line-height: 1.6; }
 .member-mail { display: inline-block; font-size: 14px; color: var(--g700); margin-top: 8px; overflow-wrap: anywhere; }
 .member-mail:hover { color: var(--brand); }
-.pi-mini { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; }
+.pi-mini { display: grid; grid-template-columns: 144px 1fr; gap: 32px; align-items: center; }
 .group-title { display: flex; align-items: baseline; gap: 10px; margin: 48px 0 16px; }
 .group-title h3 { font-size: 22px; }
 
 /* Highlights */
 .figure { background: #fff; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-.figure .fig-img { background: #000; aspect-ratio: 16 / 9; overflow: hidden; }
-.figure .fig-img.light { background: #fff; }
+.figure .fig-img { background: var(--navy); aspect-ratio: 16 / 9; overflow: hidden; }
+.figure .fig-img.light { background: #F6F9FD; }
 .figure .fig-img img { width: 100%; height: 100%; object-fit: contain; }
 .figure figcaption { padding: 20px 24px 24px; }
 .figure h4 { font-size: 17px; margin-bottom: 6px; }
 .figure .cite { font-size: 13px; color: var(--g500); }
 .figure .cite a { color: var(--blue); }
 
-/* Industry */
+/* Start-up */
 .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
 .split img { border-radius: var(--radius); width: 100%; object-fit: cover; }
 .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; }
@@ -271,7 +272,7 @@ a.list-item:hover { background: var(--g50); }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; }
   .tab { text-align: center; padding: 10px 12px; }
   .pi-mini { grid-template-columns: 1fr; gap: 16px; }
-  .pi-mini .pi-photo { width: 96px; }
+  .pi-mini .member-photo { width: 120px; }
   .banner { padding: 32px 24px; }
 }
 

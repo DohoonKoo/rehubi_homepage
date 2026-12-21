@@ -45,30 +45,30 @@ window.SITE = {
   },
 
   research: [
-    { id: "device", no: "01", title: "재활기기 개발 연구", en: "Rehabilitation Device Development", img: "assets/img/area-1.jpg",
+    { id: "device", no: "01", title: "재활기기 개발 연구", en: "Rehabilitation Device Development", img: "assets/img/tone/area-1.jpg",
       summary: "뇌졸중·척수손상 등 신경계 장애인의 보행과 체간 기능 회복을 돕는 재활로봇과 운동기기를 개발하고, 사용성 평가와 임상연구로 효과를 검증합니다. 사람과 기기가 서로 반응하며 움직임을 학습하는 상호작용 원리(Human-Robot Synergy)를 설계에 반영합니다.",
       keywords: ["보행재활로봇", "체간재활로봇", "발목훈련기", "사용성 평가"] },
-    { id: "muscle", no: "02", title: "근육 조절 메커니즘 규명", en: "Neuromuscular Control Mechanisms", img: "assets/img/area-2.jpg",
+    { id: "muscle", no: "02", title: "근육 조절 메커니즘 규명", en: "Neuromuscular Control Mechanisms", img: "assets/img/tone/area-2.jpg",
       summary: "근전도(EMG), 지면반력, 3차원 동작분석을 결합해 자세와 움직임을 만드는 근육 협응 구조인 근육 모드(muscle mode)와 시너지(synergy)를 분석합니다. 뇌졸중 환자의 기능 회복 단계에 따라 체간 근육의 조절 방식이 어떻게 바뀌는지 규명합니다.",
       keywords: ["근전도(EMG)", "근육 모드", "주성분분석(PCA)", "체간 제어"] },
-    { id: "control", no: "03", title: "장애인의 제어적 특성 규명", en: "Motor Control in People with Disabilities", img: "assets/img/area-3.jpg",
+    { id: "control", no: "03", title: "장애인의 제어적 특성 규명", en: "Motor Control in People with Disabilities", img: "assets/img/tone/area-3.jpg",
       summary: "힘 섭동(force perturbation)과 보행 속도 변화 같은 과제로 장애인의 중추신경계(CNS)가 움직임을 조절하는 방식과 한계를 규명합니다. 그 결과를 개인 맞춤형 재활운동과 재활체육 프로그램 설계의 근거로 활용합니다.",
       keywords: ["운동제어", "운동학습", "힘 섭동", "보행 협응", "재활체육"] },
-    { id: "ai", no: "04", title: "신체기능 평가 AI 시스템 개발", en: "AI-based Physical Function Assessment", img: "assets/img/area-4.jpg",
+    { id: "ai", no: "04", title: "신체기능 평가 AI 시스템 개발", en: "AI-based Physical Function Assessment", img: "assets/img/tone/area-4.jpg",
       summary: "LiDAR 센서와 카메라로 움직임을 측정하고 AI로 분석해, 노인과 장애인의 신체기능을 실험실 밖에서도 정량적으로 평가하는 시스템을 개발합니다.",
       keywords: ["LiDAR", "마커리스 동작분석", "움직임 진단 AI", "디지털 헬스"] }
   ],
 
   highlights: [
-    { img: "assets/img/hl-stroke.jpg", title: "뇌졸중 회복 단계에 따른 체간 근육 조절의 변화",
+    { img: "assets/img/tone/hl-stroke.jpg", title: "뇌졸중 회복 단계에 따른 체간 근육 조절의 변화",
       cite: "구도훈 (2019). 뇌졸중 환자의 신체기능 회복에 따른 체간 기능 및 근육 모드 변화. 서울대학교 박사학위논문." },
-    { img: "assets/img/hl-volley.jpg", title: "배구 스파이크의 경기력과 손상 예방을 위한 생체역학 분석",
+    { img: "assets/img/tone/hl-volley.jpg", title: "배구 스파이크의 경기력과 손상 예방을 위한 생체역학 분석",
       cite: "Kim, S., Koo, D., & Moon, J. (2025). Scientific Reports. CC BY 4.0", doi: "10.1038/s41598-025-31538-5" },
-    { img: "assets/img/hl-acl.jpg", title: "질주 속도에 따른 사이드스텝 커팅 시 전방십자인대(ACL) 부하",
+    { img: "assets/img/tone/hl-acl.jpg", title: "질주 속도에 따른 사이드스텝 커팅 시 전방십자인대(ACL) 부하",
       cite: "Moon, J., Koo, D., Kim, S., & Panday, S. B. (2023). Frontiers in Bioengineering and Biotechnology. CC BY 4.0", doi: "10.3389/fbioe.2023.1033590" },
-    { img: "assets/img/hl-sledge.jpg", title: "장애인 아이스슬레지하키 선수를 위한 맞춤형 버킷 개발",
+    { img: "assets/img/tone/hl-sledge.jpg", title: "장애인 아이스슬레지하키 선수를 위한 맞춤형 버킷 개발",
       cite: "구도훈, 권효순, 장경배, 은선덕 (2026). 체육과학연구, 37(1).", doi: "10.24985/kjss.2026.37.1.84" },
-    { img: "assets/img/hl-down.jpg", title: "다운증후군 아동의 드롭 랜딩 시 근력과 관절 강성",
+    { img: "assets/img/tone/hl-down.jpg", title: "다운증후군 아동의 드롭 랜딩 시 근력과 관절 강성",
       cite: "Koo, D., Pathak, P., Moon, J., & Panday, S. B. (2022). Technology and Health Care, 30(S1).", doi: "10.3233/THC-THC228035" }
   ],
 
@@ -118,11 +118,11 @@ window.SITE = {
 
   news: [
     // 언론 보도: 제목은 매체명과 중립적 설명으로 적었습니다(기사 원제목의 성능 수치는 광고 표현 검토 대상).
-    { date: "2026-10", tag: "언론", title: "전자신문: 발 온도와 기능성 양말 연구 소개", body: "발 온도 변화와 감각 자극 양말에 관한 연구 내용이 소개되었습니다.", url: "https://www.etnews.com/20261001000185" },
-    { date: "2026-08", tag: "언론", title: "데일리안 인터뷰: 스포츠과학으로 설계한 듀얼 그립 양말", body: "구도훈 대표 인터뷰로 MOTIVIA 듀얼 그립 양말의 설계 배경이 소개되었습니다.", url: "https://www.dailian.co.kr/news/view/1680392/%E2%80%9C01%EC%B4%88-%EB%8D%94-%EC%A4%84%EC%9D%B8%EB%8B%A4%E2%80%9D-%EC%8A%A4%ED%8F%AC%EC%B8%A0-%EA%B3%BC%ED%95%99-%ED%92%80-2026" },
-    { date: "2026-08", tag: "언론", title: "머니투데이: MOTIVIA 듀얼 그립 퍼포먼스 양말 출시", body: "케냐 마라톤 선수 후원과 함께 듀얼 그립 양말 출시 소식이 보도되었습니다.", url: "https://www.mt.co.kr/industry/2026/08/25/2026082513232634086" },
-    { date: "2026-08", tag: "언론", title: "스포츠서울: 듀얼 그립 양말 러닝 실험 소개", body: "듀얼 그립 양말을 신고 달린 실험 결과가 소개되었습니다.", url: "https://www.sportsseoul.com/news/read/1630173" },
-    { date: "2026-07", tag: "특허", title: "'발바닥 감각 자극 양말' 특허 등록 (제10-2991222호)", body: "발바닥 감각 자극 패턴을 적용한 양말 구조에 대한 특허가 등록되었습니다." },
+    { date: "2026-10", tag: "언론", title: "전자신문: 발 온도와 기능성 양말 연구 소개", body: "발 온도 변화와 감각 자극 양말 연구를 다뤘습니다.", url: "https://www.etnews.com/20261001000185" },
+    { date: "2026-08", tag: "언론", title: "데일리안 인터뷰: 스포츠과학으로 설계한 듀얼 그립 양말", body: "구도훈 대표가 MOTIVIA 듀얼 그립 양말을 설계한 배경을 설명했습니다.", url: "https://www.dailian.co.kr/news/view/1680392/%E2%80%9C01%EC%B4%88-%EB%8D%94-%EC%A4%84%EC%9D%B8%EB%8B%A4%E2%80%9D-%EC%8A%A4%ED%8F%AC%EC%B8%A0-%EA%B3%BC%ED%95%99-%ED%92%80-2026" },
+    { date: "2026-08", tag: "언론", title: "머니투데이: MOTIVIA 듀얼 그립 퍼포먼스 양말 출시", body: "케냐 마라톤 선수 후원과 듀얼 그립 양말 출시 소식을 전했습니다.", url: "https://www.mt.co.kr/industry/2026/08/25/2026082513232634086" },
+    { date: "2026-08", tag: "언론", title: "스포츠서울: 듀얼 그립 양말 러닝 실험 소개", body: "듀얼 그립 양말을 신고 달린 실험 결과를 다뤘습니다.", url: "https://www.sportsseoul.com/news/read/1630173" },
+    { date: "2026-07", tag: "특허", title: "'발바닥 감각 자극 양말' 특허 등록 (제10-2991222호)", body: "발바닥 감각 자극 패턴을 적용한 양말 구조로 특허를 받았습니다." },
     { date: "2026", tag: "연구과제", title: "한국연구재단 신진연구 과제 수행", body: "힘 섭동 기반 협응 재구성을 통한 뇌졸중 장애인의 움직임 패턴 변화 원리를 규명합니다 (2026–2029)." },
     { date: "2026", tag: "연구과제", title: "한국한의학연구원 학술연구용역 수행", body: "뇌졸중 편마비 보행장애 경근활성도 예측 시스템의 임상적용 표준작업 지침서를 개발합니다." },
     { date: "2026", tag: "논문", title: "체육과학연구 게재: 장애인 아이스슬레지하키 맞춤형 버킷 연구", body: "맞춤형 버킷이 선수의 주행 능력에 미치는 운동학적 효과를 분석했습니다.", url: "https://doi.org/10.24985/kjss.2026.37.1.84" },
@@ -237,7 +237,7 @@ window.SITE = {
   industry: {
     name: "㈜바디노드", nameEn: "BODYNODE",
     tagline: "Wearable for Better Movement",
-    summary: "바디노드는 연구실의 생체역학 연구를 바탕으로 창업한 스포츠 테크 기업입니다. 발 형상과 움직임 데이터를 분석해 개인에게 맞는 감각 자극 구조를 설계하고, 이를 기능성 웨어러블 제품으로 구현합니다.",
+    summary: "바디노드는 연구실의 생체역학 연구를 바탕으로 창업한 스포츠 테크 기업입니다. 발 형상과 움직임 데이터로 감각 자극 구조를 설계해 기능성 양말로 만듭니다.",
     flow: [
       { step: "01", title: "다층 생체역학 평가", en: "Multi-layer Assessment", items: ["3D 발 스캔", "동작분석", "근전도(EMG) 분석", "생리 반응 측정"] },
       { step: "02", title: "AI 감각 설계 엔진", en: "Sensory Design Engine", items: ["압력중심(CoP) 이동 패턴 분석", "근활성 패턴 분석", "개인별 감각 자극 구조(Sensory Zone) 설계"] },

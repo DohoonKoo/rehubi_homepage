@@ -30,7 +30,7 @@
     <g fill="var(--joint)" stroke-width="2.6">${JOINTS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4"/>`).join("")}</g></svg>`;
   const BRAND = `${MARK}<span><b>Re<i>Hu</i>Bi</b><small>Rehabilitation &amp; Human Biomechanics</small></span>`;
 
-  const NAV = [["about", "About"], ["research", "Research"], ["people", "People"], ["publications", "Publications"], ["news", "News"], ["industry", "Industry"], ["join", "Join Us"]];
+  const NAV = [["about", "About"], ["research", "Research"], ["people", "People"], ["publications", "Publications"], ["news", "News"], ["industry", "Start-up"], ["join", "Join Us"]];
 
   // Links whose real URL has not been supplied yet: data has href '#' and todo text.
   const link = (href, todo) => (todo ? `href="#" data-todo="${esc(todo)}"` : `href="${esc(href)}" target="_blank" rel="noopener"`);
@@ -108,7 +108,7 @@
           <div class="btns"><a class="btn btn--primary" href="research.html">연구 분야 보기 ${I.arrow}</a><a class="btn btn--ghost" href="join.html">연구실 합류하기</a></div>
           <div class="hero-meta"><span>${esc(L.dept)}</span><span>${esc(L.taglineEn)}</span></div>
         </div>
-        <figure class="hero-fig"><img src="assets/img/hero-motion.jpg" alt="배구 스파이크 동작의 3차원 동작분석 골격 모델">
+        <figure class="hero-fig"><img src="assets/img/tone/hero-motion.png" alt="배구 스파이크 동작의 3차원 동작분석 골격 모델">
           <figcaption>배구 스파이크 동작의 3차원 동작분석 · Scientific Reports (2025)</figcaption></figure>
       </div></section>
 
@@ -141,9 +141,9 @@
       </div></section>
 
       <section class="section section--grey section--tight"><div class="container">
-        <div class="banner reveal"><div><span class="eyebrow">Industry · Translation</span>
-          <h2>연구를 제품으로, ㈜바디노드</h2><p>${esc(S.industry.summary)}</p></div>
-          <div class="btns"><a class="btn btn--primary" href="industry.html">산학협력 보기 ${I.arrow}</a></div></div>
+        <div class="banner reveal"><div><span class="eyebrow">Start-up</span>
+          <h2>연구실에서 창업한 ㈜바디노드</h2><p>${esc(S.industry.summary)}</p></div>
+          <div class="btns"><a class="btn btn--primary" href="industry.html">스타트업 보기 ${I.arrow}</a></div></div>
       </div></section>
 
       <section class="section"><div class="container">
@@ -181,9 +181,9 @@
       <section class="section"><div class="container">
         ${secHead("Vision", "연구실이 일하는 방식", "")}
         <div class="grid grid-3">${[
-          ["Evidence", "근거로 말합니다", "동작분석, 근전도, 지면반력으로 움직임을 정량화하고, 측정 가능한 결과로 가설을 검증합니다."],
-          ["Human-centered", "사람에서 출발합니다", "뇌졸중·척수손상 장애인, 노인, 선수 등 실제 사용자의 움직임과 필요에서 연구 질문을 찾습니다."],
-          ["Translation", "현장으로 연결합니다", "연구 결과를 재활기기, 재활체육 프로그램, 웨어러블 제품으로 옮겨 사회에 돌려줍니다."],
+          ["Evidence", "측정해서 확인합니다", "동작분석, 근전도, 지면반력으로 움직임을 수치로 기록하고, 그 결과로 가설을 검증합니다."],
+          ["Human-centered", "실제 사용자의 문제를 다룹니다", "연구 질문은 뇌졸중·척수손상 장애인, 노인, 선수가 실제로 겪는 움직임 문제에서 나옵니다."],
+          ["Translation", "현장에서 쓰이게 만듭니다", "연구 결과는 재활기기, 재활체육 프로그램, 웨어러블 제품으로 이어집니다."],
         ].map(([e, t, d]) => `<div class="card card--grey reveal"><span class="eyebrow">${e}</span><h3 style="margin-bottom:8px">${t}</h3><p>${d}</p></div>`).join("")}</div>
       </div></section>
 
@@ -203,7 +203,7 @@
       main.innerHTML = pageHero("Research", "연구 분야", "사람의 움직임을 측정하고 이해해, 재활과 기능 회복에 필요한 기기와 평가 기술을 만듭니다.") + `
       <section class="section"><div class="container">${S.research.map((r, i) => `
         <div class="split reveal" id="${r.id}" style="${i ? "margin-top:96px" : ""}">
-          <div style="${i % 2 ? "order:2" : ""}"><div class="card card--grey" style="padding:16px;background:#fff;border:1px solid var(--g200)"><img src="${r.img}" alt="${esc(r.title)} 연구 이미지" loading="lazy" style="border-radius:12px"></div></div>
+          <div style="${i % 2 ? "order:2" : ""}"><div class="card card--grey" style="padding:24px;background:#F6F9FD"><img src="${r.img}" alt="${esc(r.title)} 연구 이미지" loading="lazy" style="border-radius:12px"></div></div>
           <div><span class="area-no">${r.no}</span><h2 style="font-size:clamp(26px,3vw,34px);margin:8px 0 4px">${esc(r.title)}</h2>
             <p class="area-en" style="margin-bottom:16px">${esc(r.en)}</p><p style="font-size:17px">${esc(r.summary)}</p>
             <div class="tags">${r.keywords.map((k) => `<span class="badge">${esc(k)}</span>`).join("")}</div></div>
@@ -211,7 +211,7 @@
       </div></section>
 
       <section class="section section--grey"><div class="container">
-        ${secHead("Highlights", "연구 하이라이트", "연구실 논문과 학위논문에 실린 그림입니다. 그림 아래에 출처를 표기했습니다.")}
+        ${secHead("Highlights", "연구 하이라이트", "연구실 논문과 학위논문에 실은 그림입니다.")}
         <div class="grid grid-3">${S.highlights.map((h) => `
           <figure class="figure reveal"><div class="fig-img${/stroke|down|sledge/.test(h.img) ? " light" : ""}"><img src="${h.img}" alt="${esc(h.title)}" loading="lazy"></div>
             <figcaption><h4>${esc(h.title)}</h4><p class="cite">${esc(h.cite)}${h.doi ? ` · <a href="https://doi.org/${esc(h.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}</p></figcaption></figure>`).join("")}</div>
@@ -246,7 +246,7 @@
       main.innerHTML = pageHero("People", "구성원", "ReHuBi에서 함께 연구하는 사람들입니다.") + `
       <section class="section"><div class="container">
         <a class="card card--grey is-hover reveal pi-mini" href="about.html">
-          <div class="pi-photo" style="aspect-ratio:1;border-radius:50%"><img src="${P.photo}" alt="${esc(P.name)} 교수 사진"></div>
+          <div class="member-photo"><img src="${P.photo}" alt="${esc(P.name)} 교수 사진"></div>
           <div><span class="eyebrow">Principal Investigator</span><h2 style="font-size:28px">${esc(P.name)} <span class="muted" style="font-size:17px;font-weight:600">${esc(P.nameEn)}</span></h2>
             <p>${esc(P.title)}</p><div class="tags">${P.keywords.map((k) => `<span class="badge">${esc(k)}</span>`).join("")}</div></div>
         </a>
@@ -336,7 +336,7 @@
 
     industry() {
       const D = S.industry;
-      main.innerHTML = pageHero("Industry · Translation", "산학협력 · 기술사업화", "연구실의 생체역학 연구를 바탕으로 창업한 ㈜바디노드와 기능성 양말 브랜드 MOTIVIA를 소개합니다.") + `
+      main.innerHTML = pageHero("Start-up", "스타트업", "연구실의 생체역학 연구를 바탕으로 창업한 ㈜바디노드와 기능성 양말 브랜드 MOTIVIA입니다.") + `
       <section class="section"><div class="container"><div class="split">
         <div class="reveal"><span class="eyebrow">${esc(D.nameEn)}</span><h2 style="font-size:clamp(28px,3.4vw,40px)">${esc(D.name)}</h2>
           <p style="font-size:20px;font-weight:700;color:var(--brand);margin:4px 0 16px">${esc(D.tagline)}</p><p style="font-size:17px">${esc(D.summary)}</p>
@@ -345,7 +345,7 @@
       </div></div></section>
 
       <section class="section section--grey"><div class="container">
-        ${secHead("Technology", "핵심 기술", "측정에서 설계, 제품까지 이어지는 데이터 기반 구조입니다.")}
+        ${secHead("Technology", "핵심 기술", "발을 측정하고, 그 데이터로 자극 구조를 설계해 제품으로 만듭니다.")}
         <div class="flow">${D.flow.map((f) => `<div class="card reveal"><div class="step">${f.step}</div><h3 style="margin:16px 0 2px">${esc(f.title)}</h3><p class="area-en">${esc(f.en)}</p><ul style="margin-top:12px">${f.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
         <div class="split" style="margin-top:48px"><div class="card reveal"><h3>3D 발 스캔과 족부 분석</h3><p style="margin-top:8px">발 형상을 3차원으로 측정하고 족부 영역을 분석해 감각 자극 구조 설계에 활용합니다.</p></div>
           <div class="card reveal" style="padding:16px"><img src="assets/img/foot-scan.jpg" alt="발 스캔 분석 화면 예시" loading="lazy" style="margin:auto"></div></div>
@@ -376,7 +376,7 @@
     join() {
       const L = S.lab;
       const subject = encodeURIComponent("[ReHuBi 지원 문의] 이름 / 지원 과정");
-      main.innerHTML = pageHero("Join Us", "학생 모집", "사람의 움직임을 측정하고, 이해하고, 회복을 돕는 연구를 함께할 사람을 찾습니다.") + `
+      main.innerHTML = pageHero("Join Us", "학생 모집", "움직임을 측정해 재활에 쓰는 연구를 함께할 대학원생과 학부연구생을 찾습니다.") + `
       <section class="section"><div class="container prose" style="max-width:880px">
         <h2>이런 분을 찾습니다</h2><ul>
           <li>사람의 움직임과 재활, 스포츠 손상 예방에 관심이 있는 분</li>

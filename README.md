@@ -19,7 +19,9 @@ JavaScript 없이도 읽히는 본문을 미리 넣어 두었습니다. `main.js
 `data.js`를 고친 뒤에는 정적 본문도 다시 만들어 주세요.
 
     python3 tools/prerender.py          # 생성 (7개 페이지 + noscript)
-    python3 tools/prerender.py --check  # 파일을 쓰지 않고 검증만
+    python3 tools/prerender.py --check  # 파일을 쓰지 않고 누락·불일치 검증
+    python3 tools/prerender.py --pages publications join  # 선택한 페이지만 생성
+    python3 tools/prerender.py --check --pages publications join  # 선택한 페이지만 검증
 
 생성된 구간은 `<!-- prerender:start ... -->` 와 `<!-- prerender:end -->` 사이이며,
 직접 고치지 말고 `tools/prerender.py`를 고쳐 다시 생성하는 것이 안전합니다.

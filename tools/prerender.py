@@ -17,6 +17,7 @@ data.js의 내용을 읽어 각 HTML의 <main id="main"> 안에 JavaScript가 �
 - 데이터에 없는 문구(섹션 제목, 안내 문장)는 main.js와 같은 문구를 사용합니다.
 """
 
+import argparse
 import re
 import sys
 from html.parser import HTMLParser
@@ -515,7 +516,7 @@ def build_join(S):
              ("03", "입학 전형", "전주대학교 대학원 입학 일정에 맞춰 지원합니다."),
              ("04", "연구 시작", "선배와 함께 장비 교육을 받고 연구에 참여합니다.")]
     return "".join([
-        page_hero("Join Us", "학생 모집", "사람의 움직임을 측정하고, 이해하고, 회복을 돕는 연구를 함께할 사람을 찾습니다."),
+        page_hero("Join Us", "학생 모집", "움직임을 측정해 재활에 쓰는 연구를 함께할 대학원생과 학부연구생을 찾습니다."),
         '<section class="section"><div class="container prose" style="max-width:880px">',
         "<h2>이런 분을 찾습니다</h2><ul>",
         "<li>사람의 움직임과 재활, 스포츠 손상 예방에 관심이 있는 분</li>",
@@ -619,43 +620,48 @@ NOSCRIPT_RE = re.compile(r"<noscript>.*?</noscript>", re.S)
 
 
 def main(argv):
-    check_only = "--check" in argv
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="기존 파일과 생성 결과가 같은지 검증")
+    parser.add_argument("--pages", nargs="+", choices=PAGES, default=None, help="선택한 페이지만 생성 또는 검증")
+    args = parser.parse_args(argv)
+    pages = args.pages or PAGES
+    noscript_pages = pages if args.pages else NOSCRIPT_PAGES
     S = load_site()
-    total = 0
     failures = 0
 
-    for page in PAGES:
+    for page in dict.fromkeys([*pages, *noscript_pages]):
         path = ROOT / ("%s.html" % page)
         src = path.read_text(encoding="utf-8")
-        static = BUILDERS[page](S)
-        problems = check_fragment(static, page)
-        if problems:
-            failures += 1
-            print("FAIL %-14s %s" % (page, "; ".join(problems)))
-            continue
-
-        out = MAIN_RE.sub(lambda m: m.group(1) + "\n" + START + "\n" + static + "\n" + END + "\n" + m.group(3), src, count=1)
-        if not MAIN_RE.search(src):
-            failures += 1
-            print("FAIL %-14s <main id=\"main\"> not found" % page)
-            continue
-        if not check_only:
+        out = src
+        if page in pages:
+            static = BUILDERS[page](S)
+            problems = check_fragment(static, page)
+            if problems:
+                failures += 1
+                print("FAIL %-14s %s" % (page, "; ".join(problems)))
+                continue
+            if not MAIN_RE.search(src):
+                failures += 1
+                print('FAIL %-14s <main id="main"> not found' % page)
+                continue
+            out = MAIN_RE.sub(lambda m: m.group(1) + "\n" + START + "\n" + static + "\n" + END + "\n" + m.group(3), out, count=1)
+        if page in noscript_pages:
+            if not NOSCRIPT_RE.search(src):
+                failures += 1
+                print("FAIL %-14s noscript not found" % page)
+                continue
+            out = NOSCRIPT_RE.sub(lambda m: NOSCRIPT, out, count=1)
+        if args.check:
+            if out != src:
+                failures += 1
+                print("FAIL %-14s 정적 본문이 누락되었거나 최신 생성 결과와 다릅니다." % page)
+                continue
+            print("check  %-14s OK" % page)
+        else:
             path.write_text(out, encoding="utf-8")
-        total += len(out)
-        print("%-6s %-14s %5d chars html, %5d chars text" % ("check" if check_only else "write", page, len(out), len(re.sub(r"<[^>]+>", "", static).strip())))
+            print("write  %-14s %5d chars html" % (page, len(out)))
 
-    for page in NOSCRIPT_PAGES:
-        path = ROOT / ("index.html" if page == "index" else "%s.html" % page)
-        src = path.read_text(encoding="utf-8")
-        if not NOSCRIPT_RE.search(src):
-            failures += 1
-            print("FAIL %-14s noscript not found" % page)
-            continue
-        out = NOSCRIPT_RE.sub(lambda m: NOSCRIPT, src, count=1)
-        if not check_only:
-            path.write_text(out, encoding="utf-8")
-
-    print("pages: %d, failures: %d" % (len(PAGES), failures))
+    print("pages: %d, failures: %d" % (len(pages), failures))
     return 1 if failures else 0
 
 
